@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тетрис — Старт</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body class="screen screen--start">
+  <main id="start-screen" class="start">
+    <h1 class="start__title">Тетрис</h1>
+    <p class="start__subtitle">Мультикрафт</p>
+
+    <section class="start__difficulty" aria-label="Выбор скорости">
+      <div class="menu__label">Скорость падения</div>
+      <div class="start__difficulty-buttons" id="difficulty-group">
+        <button type="button" name="difficulty" value="1"
+                class="menu__btn menu__btn--small difficulty-btn"
+                data-speed="1">x1</button>
+        <button type="button" name="difficulty" value="2"
+                class="menu__btn menu__btn--small difficulty-btn"
+                data-speed="2">x2</button>
+        <button type="button" name="difficulty" value="4"
+                class="menu__btn menu__btn--small difficulty-btn"
+                data-speed="4">x4</button>
+      </div>
+      <p class="start__difficulty-hint" id="difficulty-hint">Обычная скорость</p>
+    </section>
+
+    <div class="start__buttons">
+      <button id="btn-play" name="start-btn" class="menu__btn menu__btn--big">Играть</button>
+      <button id="btn-settings" name="start-btn" class="menu__btn menu__btn--big">Настройки</button>
+      <!-- [+ ЛБ5] Третий способ привязки — HTML-атрибут onclick -->
+      <button id="btn-rules" name="start-btn"
+              class="menu__btn menu__btn--big"
+              onclick="window.toggleRules && window.toggleRules()">Как играть</button>
+    </div>
+
+    <section id="rules" class="rules hidden">
+      <h2 class="rules__title">Правила</h2>
+      <ul>
+        <li>Стрелки ←/→ — движение фигуры, ↑ — поворот, ↓ — ускорить.</li>
+        <li>Пробел — сброс, P — пауза.</li>
+        <li>Собирай ресурсы: ростки, деревья, воду, инструменты, уголь.</li>
+        <li>Соединяя соседние блоки, ты получаешь новые: дом, пшеницу, муку, тесто, хлеб.</li>
+        <li>Заполненная линия собирает ресурсы в цели уровня.</li>
+        <li>Собери все цели, чтобы перейти на следующий уровень.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/start.js"></script>
+</body>
+</html>

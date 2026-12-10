@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поле — игра</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pole.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body class="screen screen--game">
+
+  <div class="game-wrap">
+
+    <!-- Обёртка поля + четыре зоны расширения по клику -->
+    <div class="board-wrap">
+      <div class="expand-zone expand-zone--top"    data-side="top"></div>
+      <div class="expand-zone expand-zone--bottom" data-side="bottom"></div>
+      <div class="expand-zone expand-zone--left"   data-side="left"></div>
+      <div class="expand-zone expand-zone--right"  data-side="right"></div>
+
+      <div id="board" class="board" tabindex="0" role="grid"
+           aria-label="Игровое поле"></div>
+    </div>
+
+    <aside class="menu" id="menu">
+      <h1 class="menu__title">Тетрис</h1>
+
+      <div class="menu__section">
+        <div class="menu__label">Следующая</div>
+        <div id="next" class="next-grid" aria-hidden="true"></div>
+      </div>
+
+      <div class="menu__section menu__stats">
+        <div class="menu__row"><span>Очки</span><b id="score">0</b></div>
+        <div class="menu__row"><span>Линии</span><b id="lines">0</b></div>
+        <div class="menu__row"><span>Уровень</span><b id="level">1</b></div>
+        <div class="menu__row"><span>Скорость</span><b id="speed">x1</b></div>
+        <div class="menu__row"><span>Домов</span><b id="houses">0/3</b></div>
+      </div>
+
+      <div class="menu__section menu__goals">
+        <div class="menu__label">Цели уровня</div>
+        <div id="goals-list" class="menu__goals-list"></div>
+      </div>
+
+      <button id="restart" class="menu__btn">Рестарт</button>
+
+      <div class="menu__audio">
+        <button id="music-toggle" class="menu__btn menu__btn--small">🔊 Музыка</button>
+        <button id="sfx-toggle"   class="menu__btn menu__btn--small">🔊 Звуки</button>
+        <button id="to-settings"  class="menu__btn menu__btn--small">⚙ Настройки</button>
+      </div>
+
+      <div class="menu__hint">
+        ← → — движение<br>
+        ↑ — поворот<br>
+        ↓ — вниз<br>
+        Пробел — сброс<br>
+        P — пауза<br>
+        Свайп на телефоне<br>
+        <br>
+        Клик по краю поля — расширить<br>
+        (нужно 3 собранных дома)
+      </div>
+    </aside>
+  </div>
+
+  <div id="overlay" class="overlay overlay--hidden">
+    <div class="overlay__box">
+      <h2 id="overlay-title">Игра окончена</h2>
+      <p id="overlay-text">Нажми «Начать сначала», чтобы попробовать снова</p>
+      <button id="overlay-restart" class="menu__btn">Начать сначала</button>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

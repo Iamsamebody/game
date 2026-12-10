@@ -1,0 +1,258 @@
+/* ============================================
+   style.css — общие стили и стили экранов
+   ============================================ */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body.screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.screen--start    { background: radial-gradient(circle at 50% 0%, #234, #16213e 60%); }
+.screen--game     { background: #16213e; overflow: hidden; }
+.screen--settings { background: #16213e; }
+.screen--levelup  { background: radial-gradient(circle at 50% 0%, #2c5, #16213e 70%); }
+
+.hidden { display: none !important; }
+
+/* ----- Стартовый экран ----- */
+.start {
+  max-width: 520px;
+  width: 100%;
+  padding: 32px;
+  background: #1f2a4a;
+  border: 2px solid #2e3f6b;
+  border-radius: 14px;
+  text-align: center;
+  color: #e8eefc;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.start__title {
+  margin: 0 0 4px;
+  font-size: 32px;
+  letter-spacing: 2px;
+  color: #7fd1ff;
+  text-transform: uppercase;
+}
+
+.start__subtitle {
+  margin: 0 0 24px;
+  color: #9aa9c9;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: lowercase;
+}
+
+/* ----- Блок выбора сложности ----- */
+.start__difficulty {
+  margin-bottom: 20px;
+  padding: 12px 0;
+  border-top: 1px solid #2e3f6b;
+  border-bottom: 1px solid #2e3f6b;
+}
+
+.start__difficulty-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.difficulty-btn {
+  flex: 1;
+  min-width: 60px;
+  padding: 8px 10px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.difficulty-btn[data-active="true"] {
+  background: linear-gradient(180deg, #ffd166, #f5a623);
+  color: #2a0d0d;
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.7);
+}
+
+.start__difficulty-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #9aa9c9;
+}
+
+.start__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.menu__btn--big {
+  padding: 14px 18px;
+  font-size: 16px;
+}
+
+.rules {
+  text-align: left;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  color: #c7d3ec;
+  font-size: 14px;
+  line-height: 1.5;
+  animation: fade-in 0.35s ease;
+}
+
+.rules__title {
+  margin: 0 0 8px;
+  color: #7fd1ff;
+  font-size: 16px;
+}
+
+.rules__extra {
+  margin-top: 6px;
+  color: #6ee7a0;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- Настройки ----- */
+.settings {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px 28px;
+  background: #1f2a4a;
+  border: 2px solid #2e3f6b;
+  border-radius: 12px;
+  color: #e8eefc;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.settings__title {
+  margin: 0 0 16px;
+  text-align: center;
+  color: #7fd1ff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.settings__group {
+  padding: 12px 0;
+  border-top: 1px solid #2e3f6b;
+}
+
+.settings__group-title {
+  margin: 0 0 8px;
+  color: #9aa9c9;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #c7d3ec;
+}
+
+.settings__row input[type="range"] { flex: 0 0 160px; }
+
+.settings__hint {
+  margin: 0;
+  font-size: 13px;
+  color: #8291b3;
+  line-height: 1.5;
+}
+
+.settings__actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.settings__actions .menu__btn { flex: 1; }
+
+.menu__btn--danger {
+  background: linear-gradient(180deg, #ff8a8a, #d95a5a);
+  color: #2a0d0d;
+}
+
+.settings__status {
+  margin: 12px 0 0;
+  min-height: 18px;
+  font-size: 13px;
+  color: #6ee7a0;
+  text-align: center;
+}
+
+/* ----- Экран «уровень пройден» ----- */
+.levelup {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px 32px;
+  background: #1f2a4a;
+  border: 2px solid #6ee7a0;
+  border-radius: 14px;
+  color: #e8eefc;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: levelup-pop 0.5s ease;
+}
+
+@keyframes levelup-pop {
+  0%   { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.levelup__title {
+  margin: 0 0 6px;
+  color: #6ee7a0;
+  letter-spacing: 1px;
+}
+
+.levelup__subtitle {
+  margin: 0 0 18px;
+  color: #9aa9c9;
+  font-size: 14px;
+}
+
+.levelup__stats {
+  padding: 12px 0;
+  border-top: 1px solid #2e3f6b;
+  border-bottom: 1px solid #2e3f6b;
+  margin-bottom: 16px;
+}
+
+.levelup__goals {
+  margin-bottom: 20px;
+}
+
+.console-note {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  font-size: 11px;
+  color: #4a5b85;
+}
+
+.settings__row b {
+  color: #ffd166;
+  font-variant-numeric: tabular-nums;
+}

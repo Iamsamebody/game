@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Уровень пройден</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+</head>
+<body class="screen screen--levelup">
+  <main class="levelup">
+    <h1 class="levelup__title">Уровень пройден!</h1>
+    <p class="levelup__subtitle" id="lu-sub">Переход на следующий уровень</p>
+
+    <div class="levelup__stats">
+      <!-- FIX: явно подписано, что это следующий уровень -->
+      <div class="menu__row"><span>Следующий уровень</span><b id="lu-level">1</b></div>
+      <div class="menu__row"><span>Очки</span><b id="lu-score">0</b></div>
+      <div class="menu__row"><span>Линии</span><b id="lu-lines">0</b></div>
+    </div>
+
+    <div class="levelup__goals">
+      <h2 class="menu__label">Собранные ресурсы</h2>
+      <div id="lu-goals" class="menu__goals-list"></div>
+    </div>
+
+    <button id="btn-continue" class="menu__btn menu__btn--big">Продолжить</button>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/levelup.js"></script>
+</body>
+</html>

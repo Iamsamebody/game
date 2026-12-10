@@ -1,0 +1,177 @@
+/* ============================================
+   menu.css — сайдбар и элементы интерфейса
+   ============================================ */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 200px;
+  padding: 16px;
+  background: #1f2a4a;
+  border: 2px solid #2e3f6b;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  color: #e8eefc;
+  user-select: none;
+}
+
+.menu__title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  color: #7fd1ff;
+}
+
+.menu__section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu__label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9aa9c9;
+}
+
+.menu__stats {
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px 0;
+  border-top: 1px solid #2e3f6b;
+  border-bottom: 1px solid #2e3f6b;
+}
+
+.menu__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #c7d3ec;
+}
+
+.menu__row b {
+  color: #ffd166;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu__btn {
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #0d1730;
+  background: linear-gradient(180deg, #7fd1ff, #4aa8e0);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.15s, background 0.2s;
+}
+
+.menu__btn:hover  { box-shadow: 0 0 12px rgba(127, 209, 255, 0.7); }
+.menu__btn:active { transform: translateY(1px); }
+.menu__btn:focus-visible { outline: 2px solid #ffd166; outline-offset: 2px; }
+
+.menu__audio { display: flex; flex-direction: column; gap: 6px; }
+
+.menu__btn--small {
+  padding: 6px 8px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  background: linear-gradient(180deg, #3a4a72, #2a3a5c);
+  color: #e8eefc;
+}
+
+.menu__btn--small:hover { box-shadow: 0 0 10px rgba(127, 209, 255, 0.5); }
+
+.menu__hint {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #8291b3;
+  text-align: center;
+}
+
+/* --- Цели уровня --- */
+.menu__goals {
+  padding: 8px 0;
+  border-top: 1px solid #2e3f6b;
+  border-bottom: 1px solid #2e3f6b;
+}
+
+.menu__goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #c7d3ec;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.3s, color 0.3s, opacity 0.3s;
+}
+
+.goal-item--done {
+  color: #6ee7a0;
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.goal-item__icon {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.goal-item__count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: #ffd166;
+}
+
+/* --- Оверлей (пауза / game over) --- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 28, 0.8);
+  backdrop-filter: blur(3px);
+  z-index: 10;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+
+.overlay--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay__box {
+  padding: 24px 32px;
+  background: #1f2a4a;
+  border: 2px solid #ff6b6b;
+  border-radius: 12px;
+  text-align: center;
+  color: #e8eefc;
+  transform: scale(1);
+  transition: transform 0.25s ease;
+}
+
+.overlay--hidden .overlay__box { transform: scale(0.9); }
+
+.overlay__box h2 { margin: 0 0 8px; color: #ff6b6b; }
+.overlay__box p  { margin: 0 0 16px; font-size: 14px; color: #9aa9c9; }
